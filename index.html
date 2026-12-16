@@ -514,6 +514,56 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+<style id="theme-riso">
+/* v4.2「油印海報」主題：獨立樂團演出海報的雙色油印（螢光粉＋藍）、紙的顆粒、粗壓縮字。只換外觀，結構和彩蛋不動 */
+@font-face{font-family:'Anton';src:url(assets/fonts/render-anton-400.woff2) format('woff2');font-display:swap}
+:root{
+  --c-bg:#1A1714;--c-fg:#F2EADF;--c-fg-dim:rgba(242,234,223,.62);--c-fg-mute:rgba(242,234,223,.28);--c-line:rgba(242,234,223,.12);
+  --c-accent:#FF5C8A;--c-pink:#FF5C8A;--c-cyan:#4D6BFF;--c-purple:#4D6BFF;--c-yellow:#FFC23D;--c-green:#7FD1A8;
+  --c-nav-bg:26,23,20;--c-card-bg:rgba(242,234,223,.03);--c-card-bg-hover:rgba(242,234,223,.06);
+  --c-aurora-opacity:0;--c-grid-line:transparent;--c-vignette:rgba(0,0,0,.25);--c-shadow:transparent;
+  --c-selection-bg:#FF5C8A;--c-selection-fg:#1A1714;--c-secline:rgba(242,234,223,.18);
+  --c-corner:rgba(255,92,138,.35);--c-corner-hover:rgba(255,92,138,.6);
+  --c-toast-bg:#FF5C8A;--c-toast-border:#FF5C8A;--c-scroll-thumb:rgba(255,92,138,.35);--c-scroll-thumb-hover:rgba(255,92,138,.6);
+}
+[data-theme="light"]{
+  --c-bg:#E8E4DC;--c-fg:#1B1D2E;--c-fg-dim:rgba(27,29,46,.62);--c-fg-mute:rgba(27,29,46,.3);--c-line:rgba(27,29,46,.14);
+  --c-accent:#E6336A;--c-pink:#E6336A;--c-cyan:#2741D9;--c-purple:#2741D9;--c-yellow:#C98A00;--c-green:#1F8A5B;
+  --c-nav-bg:232,228,220;--c-card-bg:rgba(255,255,255,.4);--c-card-bg-hover:rgba(255,255,255,.65);
+  --c-selection-bg:#2741D9;--c-selection-fg:#fff;--c-secline:rgba(27,29,46,.2);--c-toast-bg:#2741D9;--c-toast-border:#2741D9;
+}
+/* 紙的顆粒（取代極光、網格） */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#bg-canvas{opacity:.35}
+*{text-shadow:none!important}
+/* 標題：油印錯版——粉、藍兩色疊印，稍微對不準 */
+#h-t{font-family:'Anton','Saira Extra Condensed',sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9;
+  color:var(--c-pink)!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  text-shadow:6px 5px 0 var(--c-cyan)!important;mix-blend-mode:normal}
+[data-theme="light"] #h-t{mix-blend-mode:multiply}
+.hero-tagline{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.04em}
+.nav-logo{background:none!important;-webkit-text-fill-color:var(--c-fg)!important;color:var(--c-fg)}
+.sec-t{font-family:'Anton','Saira Extra Condensed',sans-serif;font-weight:400;letter-spacing:.02em}
+.sec-n{color:var(--c-pink)}
+/* 作品列：像唱片架上的歌單 */
+.trk{border-radius:4px}
+.trk-num{font-family:'Anton',sans-serif;color:var(--c-cyan)}
+.tag{border-radius:2px;border-color:var(--c-line)}
+/* 軟體作品 */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.sw-c{display:block;padding:24px;border:1px solid var(--c-line);border-radius:6px;background:var(--c-card-bg);color:var(--c-fg);text-decoration:none;transition:background .2s,border-color .2s}
+.sw-c:hover{background:var(--c-card-bg-hover);border-color:var(--c-pink)}
+.sw-c:focus-visible{outline:2px solid var(--c-pink);outline-offset:3px}
+.sw-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sw-ic{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:900;font-size:28px;color:#fff;background:var(--c-pink)}
+.sw-ic img{width:100%;height:100%;border-radius:14px}
+.sw-n{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.02em}
+.sw-m{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--c-fg-dim);margin-top:2px}
+.sw-d{font-size:15px;line-height:1.75;color:var(--c-fg-dim)}
+.sw-go{display:inline-block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--c-pink)}
+@media (prefers-reduced-motion:reduce){.sw-c{transition:none}}
+</style>
 </head>
 <body>
 
@@ -535,6 +585,7 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
     <ul class="nav-links" id="nav-links">
       <li><a href="#sec-phil">Philosophy</a></li>
       <li><a href="#sec-works">Works</a></li>
+      <li><a href="#sec-soft">Software</a></li>
       <li><a href="#sec-time">Timeline</a></li>
       <li><a href="#sec-gear">Gear</a></li>
       <li><a href="#sec-mem">Members</a></li>
@@ -609,8 +660,23 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
     </div>
   </section>
 
+  <section class="sec" id="sec-soft">
+    <div class="sec-head"><span class="sec-n">/ 03</span><h2 class="sec-t">SOFTWARE</h2><div class="sec-line"></div></div>
+    <div class="sw">
+      <a class="sw-c" href="https://mocha.makestudio.cn/" target="_blank" rel="noopener">
+        <div class="sw-top"><span class="sw-ic"><img src="https://mocha.makestudio.cn/icon.svg" alt="" loading="lazy"></span><div><div class="sw-n">Mocha</div><div class="sw-m">Windows 浏览器 · 2.3</div></div></div>
+        <div class="sw-d">我们自己天天在用的浏览器。听歌有歌词，皮肤随心换，手机电脑隔空互传。</div>
+        <span class="sw-go">mocha.makestudio.cn</span>
+      </a>
+      <a class="sw-c" href="https://mocha.makestudio.cn/dou" target="_blank" rel="noopener">
+        <div class="sw-top"><span class="sw-ic" style="background:var(--c-cyan)">兜</span><div><div class="sw-n" style="font-weight:900">兜</div><div class="sw-m">安卓 · 1.1 · 免费</div></div></div>
+        <div class="sw-d">手机上的东西，一下就到电脑。分享时选「兜」，不用连同一个网络，原图原档，没有字数限制。</div>
+        <span class="sw-go">mocha.makestudio.cn/dou</span>
+      </a>
+    </div>
+  </section>
   <section class="sec" id="sec-time">
-    <div class="sec-head"><span class="sec-n">/ 03</span><h2 class="sec-t">TIMELINE</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><span class="sec-n">/ 04</span><h2 class="sec-t">TIMELINE</h2><div class="sec-line"></div></div>
     <div class="tline" style="--led:var(--c-cyan)">
       <span class="tline-node"></span>
       <div class="tline-date">2023.10.6</div>
@@ -631,10 +697,15 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
       <div class="tline-date">2026.2.14</div>
       <div class="tline-body"><div class="tline-t">主理人 @dangao_w 发布单曲《枷锁》</div><div class="tline-d">FOUNDER'S SOLO SINGLE</div></div>
     </div>
+    <div class="tline" style="--led:var(--c-pink)">
+      <span class="tline-node"></span>
+      <div class="tline-date">2026.12.16</div>
+      <div class="tline-body"><div class="tline-t">Mocha 2.3 与手机版「兜」上线</div><div class="tline-d">SOFTWARE · MOCHA &amp; DOU</div></div>
+    </div>
   </section>
 
   <section class="sec" id="sec-gear">
-    <div class="sec-head"><span class="sec-n">/ 04</span><h2 class="sec-t">STUDIO GEAR</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><span class="sec-n">/ 05</span><h2 class="sec-t">STUDIO GEAR</h2><div class="sec-line"></div></div>
     <div class="gear-grid">
       <div class="gear-card">
         <span class="gear-led"></span>
@@ -656,7 +727,7 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
   </section>
 
   <section class="sec" id="sec-mem">
-    <div class="sec-head"><span class="sec-n">/ 05</span><h2 class="sec-t">MEMBERS</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><span class="sec-n">/ 06</span><h2 class="sec-t">MEMBERS</h2><div class="sec-line"></div></div>
     <div class="mem">
       <div class="mem-l"><div class="mem-av d">D</div><div><div class="mem-n">dangao_w@MAKE Studio</div><div class="mem-id">ID · 0001 · JOINED 2023</div></div></div>
       <span class="mem-r">FOUNDER · 主理人 · 音乐人</span>
@@ -668,7 +739,7 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
   </section>
 
   <section class="sec" id="sec-con">
-    <div class="sec-head"><span class="sec-n">/ 06</span><h2 class="sec-t">CONTACT</h2><span class="sec-hint">点击复制</span><div class="sec-line"></div></div>
+    <div class="sec-head"><span class="sec-n">/ 07</span><h2 class="sec-t">CONTACT</h2><span class="sec-hint">点击复制</span><div class="sec-line"></div></div>
     <div class="con-grid">
       <div class="con-card" data-copy="makestudio_qz@outlook.com">
         <svg viewBox="0 0 24 24" style="stroke:var(--c-cyan)"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
@@ -686,7 +757,7 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
   </section>
 
   <section class="sec" id="sec-com">
-    <div class="sec-head"><span class="sec-n">/ 07</span><h2 class="sec-t">COMMUNITY</h2><span class="sec-hint">粉丝互动</span><div class="sec-line"></div></div>
+    <div class="sec-head"><span class="sec-n">/ 08</span><h2 class="sec-t">COMMUNITY</h2><span class="sec-hint">粉丝互动</span><div class="sec-line"></div></div>
     <div class="comment-wrap">
       <div class="comment-title">留言区 · 说说你想听的</div>
       <div class="waline" id="waline"></div>
@@ -696,7 +767,7 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
   <footer class="foot-wrap">
     <p class="foot">© <span id="foot-year">2026</span> <span class="brand">MAKE STUDIO</span> · Made with <span class="foot-luvv">luvv</span> &amp; <span class="foot-fl">FL Studio</span></p>
     <div class="foot-entry-row">
-      <button class="ver-entry" id="ver-entry" aria-label="查看更新日志">v3.5.0</button>
+      <button class="ver-entry" id="ver-entry" aria-label="查看更新日志">v4.2.0</button>
       <button class="ver-entry" id="ach-entry" aria-label="查看成就">ACHIEVEMENTS</button>
     </div>
   </footer>
@@ -711,6 +782,10 @@ a:focus-visible{outline:2px solid var(--c-cyan);outline-offset:3px;border-radius
     <div class="log-body">
       <div class="log-line">MAKE STUDIO // 更新日志</div>
       <div class="log-line dim">────────────────────</div>
+      <div class="log-ver-row"><span class="log-ver">v4.2.0</span><span class="log-date">2026-12-16</span></div>
+      <div class="log-item">* 换上新主题「油印海报」：粉蓝双色套印、纸张颗粒</div>
+      <div class="log-item">+ 新增「软件」区块（SOFTWARE）：Mocha 浏览器、手机版「兜」</div>
+      <div class="log-item">+ 历程时间线补上 Mocha 2.3 与「兜」</div>
       <div class="log-ver-row"><span class="log-ver">v3.5.0</span><span class="log-date">2026-09-05</span></div>
       <div class="log-item">+ 墙角悄悄多了一台会收信的老机器</div>
       <div class="log-item">+ 在同一处轻轻敲五下，荧幕才肯亮起</div>
